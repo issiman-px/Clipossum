@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: >
+          xcodebuild -project Clipboard.xcodeproj -scheme Clipboard
+          -destination 'platform=macOS,arch=arm64' -derivedDataPath "$RUNNER_TEMP/build" test
