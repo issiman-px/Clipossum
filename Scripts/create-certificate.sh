@@ -7,8 +7,8 @@
 # grant the permissions again.
 set -euo pipefail
 
-NAME="${CLIPBOARD_IDENTITY:-Clipboard Self-Signed}"
-KEYCHAIN="${CLIPBOARD_KEYCHAIN:-$HOME/Library/Keychains/login.keychain-db}"
+NAME="${CLIPOSSUM_IDENTITY:-Clipossum Self-Signed}"
+KEYCHAIN="${CLIPOSSUM_KEYCHAIN:-$HOME/Library/Keychains/login.keychain-db}"
 if security find-certificate -c "$NAME" "$KEYCHAIN" > /dev/null 2>&1; then
     echo "The certificate \"$NAME\" already exists."
     exit 0

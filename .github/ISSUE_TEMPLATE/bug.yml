@@ -14,6 +14,6 @@ body:
   - type: input
     attributes:
       label: Versions
-      placeholder: Clipboard 1.0, macOS 27.2, MacBook Pro M5
+      placeholder: Clipossum 1.0, macOS 27.3, MacBook Pro M5
     validations:
       required: true

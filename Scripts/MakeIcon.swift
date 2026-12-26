@@ -24,23 +24,43 @@ func draw(pixels: Int) -> Data? {
         ending: NSColor(srgbRed: 0.10, green: 0.09, blue: 0.36, alpha: 1)
     )?.draw(in: base, angle: -70)
 
-    // Two cards behind the front one stand for the history.
-    NSColor.white.withAlphaComponent(0.22).setFill()
-    rounded(332, 560, 360, 200, 48).fill()
-    NSColor.white.withAlphaComponent(0.45).setFill()
-    rounded(296, 480, 432, 220, 54).fill()
-    NSColor.white.setFill()
-    rounded(256, 248, 512, 384, 64).fill()
+    func fill(_ path: NSBezierPath, _ red: Double, _ green: Double, _ blue: Double) {
+        NSColor(srgbRed: red, green: green, blue: blue, alpha: 1).setFill()
+        path.fill()
+    }
+    func circle(_ x: Double, _ y: Double, _ radius: Double) -> NSBezierPath {
+        NSBezierPath(ovalIn: NSRect(x: x - radius, y: y - radius, width: radius * 2, height: radius * 2))
+    }
 
-    NSColor(srgbRed: 0.27, green: 0.30, blue: 0.86, alpha: 1).setFill()
-    rounded(324, 506, 376, 44, 22).fill()
-    NSColor(srgbRed: 0.27, green: 0.30, blue: 0.86, alpha: 0.45).setFill()
-    rounded(324, 418, 304, 44, 22).fill()
-    rounded(324, 330, 216, 44, 22).fill()
+    // Ears and head of the opossum.
+    for x in [318.0, 706.0] {
+        fill(circle(x, 726, 92), 0.16, 0.15, 0.27)
+        fill(circle(x, 718, 52), 1.0, 0.62, 0.70)
+    }
+    fill(NSBezierPath(ovalIn: NSRect(x: 262, y: 330, width: 500, height: 440)), 0.67, 0.69, 0.80)
 
-    // The notch.
-    NSColor.black.setFill()
-    rounded(392, 800, 240, 70, 35).fill()
+    // The bright face narrows towards the nose.
+    let face = NSBezierPath()
+    face.move(to: NSPoint(x: 512, y: 664))
+    face.curve(to: NSPoint(x: 296, y: 590), controlPoint1: NSPoint(x: 470, y: 770), controlPoint2: NSPoint(x: 296, y: 740))
+    face.curve(to: NSPoint(x: 512, y: 372), controlPoint1: NSPoint(x: 296, y: 480), controlPoint2: NSPoint(x: 430, y: 372))
+    face.curve(to: NSPoint(x: 728, y: 590), controlPoint1: NSPoint(x: 594, y: 372), controlPoint2: NSPoint(x: 728, y: 480))
+    face.curve(to: NSPoint(x: 512, y: 664), controlPoint1: NSPoint(x: 728, y: 740), controlPoint2: NSPoint(x: 554, y: 770))
+    fill(face, 1, 1, 1)
+
+    for x in [412.0, 612.0] {
+        fill(circle(x, 590, 42), 0.10, 0.09, 0.20)
+        fill(circle(x + 13, 605, 13), 1, 1, 1)
+    }
+    fill(NSBezierPath(ovalIn: NSRect(x: 470, y: 452, width: 84, height: 62)), 1.0, 0.50, 0.62)
+
+    // It looks over a clip and holds on to its edge.
+    fill(rounded(224, 184, 576, 236, 56), 1, 1, 1)
+    fill(rounded(300, 296, 424, 40, 20), 0.27, 0.30, 0.86)
+    fill(rounded(300, 226, 280, 40, 20), 0.68, 0.69, 0.95)
+    for x in [286.0, 658.0] {
+        for finger in 0..<3 { fill(rounded(x + Double(finger) * 28, 376, 24, 68, 12), 1.0, 0.62, 0.70) }
+    }
     return bitmap.representation(using: .png, properties: [:])
 }
 
