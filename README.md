@@ -10,7 +10,7 @@ Like an opossum, it keeps everything you pick up in its pouch.
 
 Free and open source · native Swift · about 14 MB of memory · no dependencies · no network access
 
-[Download](https://github.com/issiman-px/clipossum/releases/latest) · [Website](https://issiman-px.github.io/clipossum/) · [Deutsch](README.de.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Download](https://github.com/issiman-px/clipossum/releases/latest) · [Website](https://issiman-px.github.io/Clipossum/) · [Deutsch](README.de.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
